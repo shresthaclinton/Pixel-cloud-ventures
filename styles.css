@@ -17,3 +17,12 @@ header{position:sticky;top:0;z-index:20;background:rgba(5,9,20,.82);backdrop-fil
 footer{border-top:1px solid var(--line);padding:42px 0 25px;background:rgba(3,7,15,.55)}.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.footer-copy{color:#8191ad;font-size:12px;max-width:330px;margin-top:13px}.footer-links{display:flex;gap:24px;flex-wrap:wrap;color:#a9b8d0;font-size:12px}.copyright{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:#63738f;font-size:10px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:850px){.navlinks{display:none;position:absolute;top:81px;left:0;right:0;background:#071022;padding:22px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:18px}.navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{padding:70px 0 55px}.hero-grid,.split,.contact-grid{grid-template-columns:1fr}.hero-grid{gap:10px}.logo-stage{min-height:340px}.hero-logo{max-width:420px}.cards{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.section{padding:65px 0}.section-head{display:block}.section-head p{margin-top:12px}.band{align-items:flex-start;flex-direction:column}}
 @media(max-width:560px){.wrap{width:min(100% - 32px,var(--max))}.nav{height:72px}.brand{font-size:13px}.brand-mark{width:34px;height:34px}.navlinks{top:71px}.hero h1{font-size:43px}.lead{font-size:15px}.logo-stage{min-height:270px}.logo-stage:before{width:260px;height:260px}.logo-stage:after{width:330px;height:330px}.orbit-label.one{right:0;top:20px}.orbit-label.two{bottom:20px}.cards,.steps{grid-template-columns:1fr}.card{min-height:unset}.band{padding:26px}.section{padding:54px 0}.page-hero{padding:65px 0 35px}.page-hero h1{font-size:43px}.footer-links{gap:15px}}
+
+/* Logo intro */
+#intro{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#fff;cursor:pointer;touch-action:none}
+#intro img{width:min(82vw,720px);max-height:70vh;object-fit:contain}
+#intro span{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));color:#06205a;font-size:13px}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro.dissolving{background:transparent;pointer-events:none}
+#intro.dissolving img,#intro.dissolving span{visibility:hidden}
+html.intro-lock{overflow:hidden}
