@@ -4,6 +4,8 @@
   // Links to a section (index.html#...) skip the intro.
   if (location.hash) { intro.remove(); return; }
 
+  try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+
   const img = intro.querySelector('img');
   const root = document.documentElement;
   const DURATION = 1400; // dissolve length in ms
