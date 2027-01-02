@@ -54,6 +54,8 @@
     footer.appendChild(a);
   }
 
-  // The intro sits above the banner, so the banner is seen once the intro is gone.
-  if (!choice) open(); else if (choice.analytics) loadAnalytics();
+  // On the home page, wait for the intro animation to finish before asking.
+  if (choice) { if (choice.analytics) loadAnalytics(); }
+  else if (document.getElementById('intro')) addEventListener('introdone', open, { once: true });
+  else open();
 })();

@@ -2,9 +2,7 @@
   const intro = document.getElementById('intro');
   if (!intro) return;
   // Links to a section (index.html#...) skip the intro.
-  if (location.hash) { intro.remove(); return; }
-
-  try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+  if (location.hash) { intro.remove(); dispatchEvent(new Event('introdone')); return; }
 
   const img = intro.querySelector('img');
   const root = document.documentElement;
@@ -17,6 +15,7 @@
 
   const finish = () => {
     intro.remove();
+    dispatchEvent(new Event('introdone'));
     root.classList.remove('intro-lock');
     removeEventListener('wheel', onWheel);
     removeEventListener('keydown', onKey);
