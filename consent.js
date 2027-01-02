@@ -3,11 +3,16 @@
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
   let choice = read();
 
-  // Put analytics code inside this function. It runs only after consent.
+  // Cloudflare Web Analytics. It runs only after consent.
   let loaded = false;
   function loadAnalytics() {
     if (loaded) return;
     loaded = true;
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', '{"token": "e995b7549e8a4468b3c27e380a0ba97a"}');
+    document.head.appendChild(s);
   }
 
   const box = document.createElement('div');
